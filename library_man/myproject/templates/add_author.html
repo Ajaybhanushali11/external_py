@@ -1,0 +1,9 @@
+<h2>Add Author</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    Name: <input type="text" name="name"><br><br>
+    Biography: <textarea name="bio"></textarea><br><br>
+    Birthdate: <input type="date" name="birth"><br><br>
+    <button type="submit">Add</button>
+</form>

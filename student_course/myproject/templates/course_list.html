@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Courses</title>
+
+
+</head>
+
+<body>
+
+
+
+    <center>
+        <h2>All Courses</h2>
+
+        <a href="{% url 'add_course' %}">Add Course</a>
+
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Course Name</th>
+                <th>Description</th>
+                <th>Duration</th>
+                <th>Action</th>
+            </tr>
+
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.id }}</td>
+                <td>{{ course.name }}</td>
+                <td>{{ course.description }}</td>
+                <td>{{ course.duration }} days</td>
+                <td>
+                    <a href="{% url 'enroll' course.pk %}">Enroll</a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </center>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+<h2>Upcoming Events</h2>
+
+{% for e in events %}
+<h3>{{ e.title }}</h3>
+<p>{{ e.date }} | {{ e.location }}</p>
+<a href="{% url 'event_detail' e.id %}">View</a>
+{% endfor %}

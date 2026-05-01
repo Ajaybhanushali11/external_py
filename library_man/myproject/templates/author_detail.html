@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author Detail</title>
+</head>
+
+<body>
+
+    <h2>Author Details</h2>
+
+    <p><strong>Name:</strong> {{ author.name }}</p>
+    <p><strong>Biography:</strong> {{ author.biography }}</p>
+    <p><strong>Birthdate:</strong> {{ author.birthdate }}</p>
+
+    <hr>
+
+    <h3>Books by {{ author.name }}</h3>
+
+    <ul>
+        {% for book in books %}
+        <li>
+            <strong>{{ book.title }}</strong><br>
+            ISBN: {{ book.isbn }}<br>
+            Published: {{ book.published_date }}<br>
+            Summary: {{ book.summary }}
+        </li>
+        <hr>
+        {% empty %}
+        <li>No books available</li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="{% url 'author_list' %}">⬅ Back to Author List</a>
+
+</body>
+
+</html>

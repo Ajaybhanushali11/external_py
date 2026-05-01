@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author List</title>
+</head>
+
+<body>
+
+    <h2>All Authors</h2>
+
+    <a href="{% url 'add_author' %}">➕ Add Author</a>
+
+    <hr>
+
+    <ul>
+        {% for author in authors %}
+        <li>
+            <strong>{{ author.name }}</strong><br>
+            <a href="{% url 'author_detail' author.id %}">View Details</a>
+        </li>
+        <hr>
+        {% empty %}
+        <li>No authors available</li>
+        {% endfor %}
+    </ul>
+
+</body>
+
+</html>

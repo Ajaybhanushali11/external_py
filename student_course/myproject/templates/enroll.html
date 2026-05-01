@@ -1,0 +1,9 @@
+<h2> Enroll in {{ course.name }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    Name: <input type="text" name="name"><br><br>
+    Email: <input type="email" name="email"><br><br>
+    Contact: <input type="text" name="contact"><br><br>
+    <button type="submit">Enroll</button>
+</form>
